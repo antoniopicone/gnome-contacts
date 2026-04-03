@@ -224,9 +224,26 @@ public class Contacts.ContactList : Adw.Bin {
       add_controller (long_press_gesture);
     }
 
+    private string get_display_label (Individual individual) {
+      // Use organisation_name as fallback when full_name is empty
+      // (folks falls back to phone number which is not useful)
+      if (individual.full_name == null || individual.full_name.strip () == "") {
+        unowned var role_details = individual as RoleDetails;
+        if (role_details != null) {
+          foreach (var afr in role_details.roles) {
+            var org = afr.value.organisation_name;
+            if (org != null && org.strip () != "")
+              return org;
+          }
+        }
+      }
+      return individual.display_name;
+    }
+
     private void update_individual (Individual? individual) {
       if (this._individual != null) {
         this._individual.notify["display-name"].disconnect (on_name_notify);
+        this._individual.notify["roles"].disconnect (on_name_notify);
       }
       this._individual = individual;
 
@@ -236,13 +253,14 @@ public class Contacts.ContactList : Adw.Bin {
         return;
       }
 
-      this.name_label.label = individual.display_name;
+      this.name_label.label = get_display_label (individual);
       this._individual.notify["display-name"].connect (on_name_notify);
+      this._individual.notify["roles"].connect (on_name_notify);
       this.avatar.individual = individual;
     }
 
     private void on_name_notify (Object object, ParamSpec pspec) {
-      this.name_label.label = this.individual.display_name;
+      this.name_label.label = get_display_label (this.individual);
     }
 
     private void on_right_click (Gtk.GestureClick gesture, int n_press, double x, double y) {

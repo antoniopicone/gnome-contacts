@@ -1019,3 +1019,24 @@ msgstr "Indica se la finestra al momento è massimizzata."
 #: src/org.gnome.Contacts.gschema.xml:37
 msgid "Is the window fullscreen"
 msgstr "La finestra è a schermo intero"
+
+msgid "_First Name"
+msgstr "_Nome"
+
+msgid "_Surname"
+msgstr "_Cognome"
+
+msgid "_Import From File…"
+msgstr "_Importa da file…"
+
+msgid "_Export All Contacts…"
+msgstr "_Esporta tutti i contatti…"
+
+msgid "_Preferences"
+msgstr "_Preferenze"
+
+msgid "_Keyboard Shortcuts"
+msgstr "_Scorciatoie da tastiera"
+
+msgid "_About Contacts"
+msgstr "_Informazioni su Contatti"
